@@ -103,12 +103,51 @@ public class VentaService implements IVentaService {
     //Actualizar Venta
     @Override
     public VentaDTO actualizarVenta(Long id, VentaDTO ventaDTO) {
-        return null;
+
+        // 1. Busca la venta que se quiere actualizar.
+        Venta v = ventaRepo.findById(id).orElse(null);
+        // 2. Si no existe, detiene el proceso con un error.
+        if (v == null) throw new RuntimeException("Venta no encontrada");
+
+        // 3. Actualiza la fecha solo si se recibió una nueva.
+        if (ventaDTO.getFecha() != null){
+            v.setFecha(ventaDTO.getFecha());
+        }
+
+        // 4. Actualiza el estado solo si se recibió uno nuevo.
+        if (ventaDTO.getEstado() != null){
+            v.setEstado(ventaDTO.getEstado());
+        }
+
+        // 5. Actualiza el total solo si se recibió uno nuevo.
+        if (ventaDTO.getTotal() != null){
+            v.setTotal(ventaDTO.getTotal());
+        }
+
+        // 6. Si se indicó otra sucursal, la busca y valida que exista.
+        if(ventaDTO.getIdSucursal() != null){
+            Sucursal suc = sucursalRepo.findById(ventaDTO.getIdSucursal()).orElse(null);
+            if (suc == null) throw new RuntimeException("Sucursal no encontrada");
+            v.setSucursal(suc);
+        }
+
+        // 7. Guarda los cambios de la venta.
+        ventaRepo.save(v);
+
+        // 8. Convierte la venta actualizada al formato de respuesta.
+        VentaDTO ventaSalida = Mapper.toDTO(v);
+
+        // 9. Devuelve la información actualizada.
+        return ventaSalida;
     }
 
     //Eliminar Venta
     @Override
     public void eliminarVenta(Long id) {
+
+        Venta v = ventaRepo.findById(id).orElse(null);
+        if (v == null) throw new RuntimeException("Venta no encontrada");
+        ventaRepo.delete(v);
 
     }
 }
