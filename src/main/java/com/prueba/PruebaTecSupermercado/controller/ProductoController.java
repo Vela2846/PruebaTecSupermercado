@@ -30,8 +30,8 @@ public class ProductoController {
         // Pide al servicio que cree y guarde el producto.
         ProductoDTO creado = productoService.crearProducto(dto);
 
-        // Revisa la ruta: falta "/" antes del ID en la URI.
-        return ResponseEntity.created(URI.create("/api/productos" + creado.getId())).body(creado);
+        // Devuelve la ubicación del producto recién creado.
+        return ResponseEntity.created(URI.create("/api/productos/" + creado.getId())).body(creado);
     }
 
     // Recibe el ID por la ruta y los nuevos datos en el cuerpo de la petición.
@@ -44,7 +44,7 @@ public class ProductoController {
 
     // Elimina el producto indicado y responde sin contenido (HTTP 204).
     @DeleteMapping ("/{id}")
-    public ResponseEntity<ProductoDTO> eliminarProducto (@PathVariable Long id){
+    public ResponseEntity<Void> eliminarProducto (@PathVariable Long id){
         // 1. Pide al servicio que elimine el producto con ese ID.
         productoService.eliminarProducto(id);
 

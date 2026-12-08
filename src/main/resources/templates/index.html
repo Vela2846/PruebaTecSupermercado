@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resumen · Mercado</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('inicio')}"></aside>
+    <main class="main-content">
+        <header class="topbar"><div><span class="eyebrow">SUPERMERCADO</span><h1>Resumen</h1></div><span class="today" th:text="${#temporals.format(T(java.time.LocalDate).now(), 'dd/MM/yyyy')}">08/12/2026</span></header>
+        <section class="welcome-card">
+            <div><span class="eyebrow light">PANEL GENERAL</span><h2>Todo en orden, a primera vista.</h2><p>Administra productos, sucursales y ventas desde un solo lugar.</p></div>
+            <a class="button button-light" th:href="@{/productos/nuevo}">＋ Agregar producto</a>
+            <span class="welcome-orb orb-one"></span><span class="welcome-orb orb-two"></span>
+        </section>
+        <section class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Productos</span><span class="stat-icon">▦</span></div><strong th:text="${totalProductos}">0</strong><a th:href="@{/productos}">Ver inventario <span>→</span></a></article>
+            <article class="stat-card"><div class="stat-top"><span>Sucursales</span><span class="stat-icon">⌖</span></div><strong th:text="${totalSucursales}">0</strong><a th:href="@{/sucursales}">Ver sucursales <span>→</span></a></article>
+            <article class="stat-card"><div class="stat-top"><span>Ventas registradas</span><span class="stat-icon">↗</span></div><strong th:text="${totalVentas}">0</strong><a th:href="@{/ventas}">Ver ventas <span>→</span></a></article>
+        </section>
+        <section class="panel">
+            <div class="section-heading"><div><span class="eyebrow">ACTIVIDAD</span><h2>Ventas recientes</h2></div><a class="text-link" th:href="@{/ventas}">Todas las ventas <span>→</span></a></div>
+            <div class="table-wrap" th:if="${!#lists.isEmpty(ventasRecientes)}">
+                <table><thead><tr><th>Venta</th><th>Fecha</th><th>Sucursal</th><th>Estado</th><th class="align-right">Total</th></tr></thead>
+                    <tbody><tr th:each="venta : ${ventasRecientes}"><td class="primary-cell" th:text="|#${venta.id}|">#1</td><td th:text="${venta.fecha}">2026-12-08</td><td th:text="|Sucursal ${venta.idSucursal}|">Sucursal 1</td><td><span class="status-pill" th:text="${venta.estado}">Completada</span></td><td class="align-right money" th:text="|$ ${#numbers.formatDecimal(venta.total, 1, 2)}|">$ 0.00</td></tr></tbody>
+                </table>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(ventasRecientes)}"><span class="empty-icon">↗</span><strong>Aún no hay ventas</strong><p>Cuando registres ventas, aparecerán aquí.</p><a class="button button-primary" th:href="@{/ventas/nueva}">Registrar primera venta</a></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ventas · Mercado</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('ventas')}"></aside>
+    <main class="main-content">
+        <header class="topbar"><div><span class="eyebrow">MOVIMIENTOS</span><h1>Ventas</h1></div><a class="button button-primary" th:href="@{/ventas/nueva}">＋ Registrar venta</a></header>
+        <div class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></div><div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+        <section class="panel"><div class="section-heading"><div><span class="eyebrow">HISTORIAL</span><h2>Ventas registradas</h2></div><span class="count-chip" th:text="|${#lists.size(ventas)} ventas|">0 ventas</span></div>
+            <div class="table-wrap" th:if="${!#lists.isEmpty(ventas)}"><table><thead><tr><th>Venta</th><th>Fecha</th><th>Sucursal</th><th>Productos</th><th>Estado</th><th class="align-right">Total</th></tr></thead><tbody>
+                <tr th:each="venta : ${ventas}"><td class="primary-cell" th:text="|#${venta.id}|">#1</td><td th:text="${venta.fecha}">2026-12-08</td><td th:text="|Sucursal ${venta.idSucursal}|">Sucursal 1</td><td><details class="details-list"><summary th:text="|${#lists.size(venta.detalle)} artículos|">0 artículos</summary><ul><li th:each="detalle : ${venta.detalle}" th:text="|${detalle.cantProducto} × ${detalle.nombreProducto}|">1 × Producto</li></ul></details></td><td><span class="status-pill" th:text="${venta.estado}">Completada</span></td><td class="align-right money" th:text="|$ ${#numbers.formatDecimal(venta.total, 1, 2)}|">$ 0.00</td></tr>
+            </tbody></table></div>
+            <div class="empty-state" th:if="${#lists.isEmpty(ventas)}"><span class="empty-icon">↗</span><strong>El historial está vacío</strong><p>Registra una venta para verla aquí.</p><a class="button button-primary" th:href="@{/ventas/nueva}">Registrar venta</a></div>
+        </section>
+    </main>
+</div></body></html>

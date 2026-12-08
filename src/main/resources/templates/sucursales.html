@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sucursales · Mercado</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('sucursales')}"></aside>
+    <main class="main-content">
+        <header class="topbar"><div><span class="eyebrow">UBICACIONES</span><h1>Sucursales</h1></div><a class="button button-primary" th:href="@{/sucursales/nueva}">＋ Agregar sucursal</a></header>
+        <div class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></div><div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+        <section class="panel"><div class="section-heading"><div><span class="eyebrow">SEDES</span><h2>Sucursales registradas</h2></div><span class="count-chip" th:text="|${#lists.size(sucursales)} sucursales|">0 sucursales</span></div>
+            <div class="table-wrap" th:if="${!#lists.isEmpty(sucursales)}"><table><thead><tr><th>Sucursal</th><th>Dirección</th><th class="align-right">Acciones</th></tr></thead><tbody>
+                <tr th:each="sucursal : ${sucursales}"><td><div class="product-cell"><span class="product-avatar branch-avatar">⌖</span><span class="primary-cell" th:text="${sucursal.nombre}">Sucursal</span></div></td><td th:text="${sucursal.direccion}">Dirección</td><td><div class="actions align-right"><a class="button button-small button-outline" th:href="@{/sucursales/{id}/editar(id=${sucursal.id})}">Editar</a><form th:action="@{/sucursales/{id}/eliminar(id=${sucursal.id})}" method="post" onsubmit="return confirm('¿Eliminar esta sucursal?')"><button class="button button-small button-danger" type="submit">Eliminar</button></form></div></td></tr>
+            </tbody></table></div>
+            <div class="empty-state" th:if="${#lists.isEmpty(sucursales)}"><span class="empty-icon">⌖</span><strong>Aún no hay sucursales</strong><p>Registra una sucursal para asociarla a tus ventas.</p><a class="button button-primary" th:href="@{/sucursales/nueva}">Agregar sucursal</a></div>
+        </section>
+    </main>
+</div></body></html>

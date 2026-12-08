@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="|${titulo} · Mercado|">Producto · Mercado</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('productos')}"></aside>
+    <main class="main-content narrow-content">
+        <header class="topbar"><div><span class="eyebrow">INVENTARIO</span><h1 th:text="${titulo}">Agregar producto</h1></div><a class="text-link" th:href="@{/productos}">← Volver a productos</a></header>
+        <section class="panel form-panel"><div class="section-heading"><div><span class="eyebrow">DATOS DEL PRODUCTO</span><h2>Completa la información</h2></div></div>
+            <form th:action="@{/productos/guardar}" th:object="${producto}" method="post" class="form-grid">
+                <input type="hidden" th:field="*{id}">
+                <label class="field full-field">Nombre<input type="text" th:field="*{nombre}" placeholder="Ej. Café molido" required maxlength="100"></label>
+                <label class="field">Categoría<input type="text" th:field="*{categoria}" placeholder="Ej. Abarrotes" required maxlength="80"></label>
+                <label class="field">Precio<input type="number" th:field="*{precio}" min="0" step="0.01" placeholder="0.00" required></label>
+                <label class="field">Cantidad disponible<input type="number" th:field="*{cantidad}" min="0" step="1" placeholder="0" required></label>
+                <div class="form-actions full-field"><a class="button button-outline" th:href="@{/productos}">Cancelar</a><button class="button button-primary" type="submit">Guardar producto</button></div>
+            </form>
+        </section>
+    </main>
+</div></body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nueva venta · Mercado</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('ventas')}"></aside>
+    <main class="main-content narrow-content">
+        <header class="topbar"><div><span class="eyebrow">MOVIMIENTOS</span><h1>Registrar venta</h1></div><a class="text-link" th:href="@{/ventas}">← Volver a ventas</a></header>
+        <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+        <section class="panel form-panel"><div class="section-heading"><div><span class="eyebrow">NUEVA OPERACIÓN</span><h2>Datos de la venta</h2></div></div>
+            <form th:action="@{/ventas/crear}" method="post" class="form-grid" id="sale-form">
+                <label class="field">Sucursal<select name="idSucursal" required><option value="">Selecciona una sucursal</option><option th:each="sucursal : ${sucursales}" th:value="${sucursal.id}" th:text="${sucursal.nombre}"></option></select></label>
+                <label class="field">Fecha<input type="date" name="fecha" th:value="${hoy}" required></label>
+                <label class="field full-field">Estado<select name="estado" required><option value="Completada">Completada</option><option value="Pendiente">Pendiente</option><option value="Cancelada">Cancelada</option></select></label>
+                <div class="field full-field"><div class="field-heading"><span>Productos de la venta</span><button class="button button-small button-outline" type="button" onclick="agregarLinea()">＋ Agregar otro</button></div>
+                    <div id="sale-lines">
+                        <div class="sale-line">
+                            <select name="productoId" required><option value="">Selecciona un producto</option><option th:each="producto : ${productos}" th:value="${producto.id}" th:text="|${producto.nombre} · $${#numbers.formatDecimal(producto.precio, 1, 2)} · disponibles: ${producto.cantidad}|" th:disabled="${producto.cantidad < 1}"></option></select>
+                            <input type="number" name="cantidad" min="1" value="1" required aria-label="Cantidad">
+                            <button class="icon-button remove-line" type="button" onclick="quitarLinea(this)" aria-label="Quitar producto">×</button>
+                        </div>
+                    </div>
+                    <small class="field-hint">El total se calcula con el precio actual y las existencias se descuentan al guardar.</small>
+                </div>
+                <div class="form-actions full-field"><a class="button button-outline" th:href="@{/ventas}">Cancelar</a><button class="button button-primary" type="submit" th:disabled="${#lists.isEmpty(sucursales) or #lists.isEmpty(productos)}">Guardar venta</button></div>
+                <p class="form-note full-field" th:if="${#lists.isEmpty(sucursales) or #lists.isEmpty(productos)}">Registra al menos una sucursal y un producto para poder crear una venta.</p>
+            </form>
+        </section>
+    </main>
+</div>
+<script>
+    function agregarLinea() {
+        const filas = document.getElementById('sale-lines');
+        const nueva = filas.querySelector('.sale-line').cloneNode(true);
+        nueva.querySelector('select').selectedIndex = 0;
+        nueva.querySelector('input[name="cantidad"]').value = 1;
+        filas.appendChild(nueva);
+    }
+    function quitarLinea(boton) {
+        const filas = document.querySelectorAll('.sale-line');
+        if (filas.length > 1) boton.closest('.sale-line').remove();
+    }
+</script>
+</body></html>

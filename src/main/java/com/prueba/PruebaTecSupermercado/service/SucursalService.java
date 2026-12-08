@@ -48,7 +48,7 @@ public class SucursalService implements ISucursalService {
     //Eliminar sucursal
     @Override
     public void eliminarSucursal(Long id) {
-        if (repo.existsById(id)) {
+        if (!repo.existsById(id)) {
             throw new RuntimeException("Sucursal no encontrado");
         }
         repo.deleteById(id);

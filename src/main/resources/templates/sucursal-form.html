@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="|${titulo} · Mercado|">Sucursal · Mercado</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('sucursales')}"></aside>
+    <main class="main-content narrow-content">
+        <header class="topbar"><div><span class="eyebrow">UBICACIONES</span><h1 th:text="${titulo}">Agregar sucursal</h1></div><a class="text-link" th:href="@{/sucursales}">← Volver a sucursales</a></header>
+        <section class="panel form-panel"><div class="section-heading"><div><span class="eyebrow">DATOS DE LA SUCURSAL</span><h2>Completa la información</h2></div></div>
+            <form th:action="@{/sucursales/guardar}" th:object="${sucursal}" method="post" class="form-grid">
+                <input type="hidden" th:field="*{id}">
+                <label class="field full-field">Nombre<input type="text" th:field="*{nombre}" placeholder="Ej. Sucursal Centro" required maxlength="100"></label>
+                <label class="field full-field">Dirección<input type="text" th:field="*{direccion}" placeholder="Calle, número y ciudad" required maxlength="160"></label>
+                <div class="form-actions full-field"><a class="button button-outline" th:href="@{/sucursales}">Cancelar</a><button class="button button-primary" type="submit">Guardar sucursal</button></div>
+            </form>
+        </section>
+    </main>
+</div></body></html>
