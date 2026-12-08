@@ -29,7 +29,7 @@ public class VentaService implements IVentaService {
 
     //Lista de ventas
     @Override
-    public List<VentaDTO> TraerVentas() {
+    public List<VentaDTO> traerVentas() {
 
         // Obtiene todas las ventas guardadas.
         List<Venta> ventas = ventaRepo.findAll();
