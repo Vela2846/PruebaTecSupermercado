@@ -1,7 +1,6 @@
 package com.prueba.PruebaTecSupermercado.controller;
 import com.prueba.PruebaTecSupermercado.dto.VentaDTO;
 import com.prueba.PruebaTecSupermercado.service.IVentaService;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,5 +38,5 @@ public class VentaController {
         ventaService.eliminarVenta(id);
         return ResponseEntity.noContent().build();
     }
-    
+
 }

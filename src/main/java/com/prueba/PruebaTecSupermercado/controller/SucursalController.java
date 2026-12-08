@@ -1,7 +1,6 @@
 package com.prueba.PruebaTecSupermercado.controller;
 import com.prueba.PruebaTecSupermercado.dto.SucursalDTO;
 import com.prueba.PruebaTecSupermercado.service.ISucursalService;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -34,7 +33,7 @@ public class SucursalController {
         return ResponseEntity.ok(sucursalService.actualizarSucursal(id, dto));
     }
 
-    @DeleteMapping ("{/id}")
+    @DeleteMapping ("/{id}")
     public ResponseEntity<SucursalDTO> delete (@PathVariable Long id) {
         sucursalService.eliminarSucursal(id);
         return ResponseEntity.noContent().build();
